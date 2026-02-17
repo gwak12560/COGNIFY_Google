@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <title>COGNIFY</title>
+  <style>
+    /* Fixed: Removed external @import to prevent CSP errors */
+
+    :root {
+      --primary-color: #6366f1;
+      --primary-hover: #4f46e5;
+      --bg-color: #f8fafc;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --text-main: #1e293b;
+      --text-sub: #64748b;
+      --border-color: #e2e8f0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+      width: 320px;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #e0e7ff 0%, #f3f4f6 100%);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.8);
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-sub);
+      font-size: 13px;
+      transition: all 0.2s;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-btn.active {
+      color: var(--primary-color);
+      border-bottom-color: var(--primary-color);
+    }
+
+    .tab-content {
+      display: none;
+      padding: 20px;
+      flex: 1;
+      overflow-y: auto;
+      max-height: 400px;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    select,
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 13px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      box-sizing: border-box;
+      outline: none;
+      background-color: white;
+      color: var(--text-main);
+      transition: all 0.2s;
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3F%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 16px;
+    }
+
+    select:focus,
+    input:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    /* History List */
+    .history-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .history-item {
+      padding: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .history-word {
+      font-weight: 600;
+      color: var(--text-main);
+      font-size: 14px;
+    }
+
+    .history-def {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .history-delete-btn {
+      float: right;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #94a3b8;
+      font-size: 16px;
+      padding: 0 4px;
+      line-height: 1;
+      margin-left: 8px;
+    }
+
+    .history-delete-btn:hover {
+      color: #ef4444;
+    }
+
+    .empty-history {
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 13px;
+      padding-top: 40px;
+    }
+
+    /* Toggle & Button */
+    .toggle-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 36px;
+      height: 20px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #cbd5e1;
+      transition: .4s;
+      border-radius: 20px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 2px;
+      bottom: 2px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    input:checked+.slider {
+      background-color: var(--primary-color);
+    }
+
+    input:checked+.slider:before {
+      transform: translateX(16px);
+    }
+
+    button#save-button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button#save-button:hover {
+      background-color: var(--primary-hover);
+    }
+
+    button#save-button:active {
+      transform: scale(0.98);
+    }
+
+    #status {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 11px;
+      color: #10b981;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="settings">Settings</button>
+      <button class="tab-btn" data-tab="history">History</button>
+    </div>
+
+    <!-- Tab 1: Settings -->
+    <div id="settings" class="tab-content active">
+      <div class="form-group">
+        <label for="provider-select">AI Provider</label>
+        <select id="provider-select">
+          <option value="gemini" selected>Google Gemini (Default)</option>
+          <option value="openai">OpenAI (ChatGPT)</option>
+          <option value="chrome">Chrome Built-in AI (Experimental)</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="api-key-group">
+        <label for="api-key">API Key</label>
+        <input type="password" id="api-key" placeholder="Enter API Key">
+      </div>
+
+      <div class="form-group">
+        <label for="age-select">Target Audience</label>
+        <select id="age-select">
+          <option value="10세 미만">10세 미만 (Easy)</option>
+          <option value="10대" selected>10대 (Student)</option>
+          <option value="20대 이상">20대 이상 (Adult)</option>
+          <option value="전문가">전문가 (Expert)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="lang-select">Explanation Language</label>
+        <select id="lang-select">
+          <option value="Korean" selected>한국어</option>
+          <option value="English">English</option>
+          <option value="Japanese">Japanese</option>
+          <option value="Spanish">Spanish</option>
+          <option value="Chinese">Chinese</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="voice-select">Voice</label>
+        <select id="voice-select">
+          <option value="Zephyr" selected>Female</option>
+          <option value="Charon">Male</option>
+        </select>
+      </div>
+
+      <div class="toggle-group">
+        <span style="font-size:13px; font-weight:500;">Enable TTS</span>
+        <label class="switch">
+          <input type="checkbox" id="tts-enable">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label for="border-color-picker">Tooltip Border Color</label>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <input type="color" id="border-color-picker" value="#6366f1"
+            style="width:50px; height:30px; padding:0; border:none; background:none;">
+          <span id="border-color-value" style="font-size:12px; color:#64748b;">#6366f1</span>
+        </div>
+      </div>
+
+      <button id="save-button">Save Settings</button>
+      <div id="status"></div>
+    </div>
+
+    <!-- Tab 2: History -->
+    <div id="history" class="tab-content">
+      <div id="history-container">
+        <!-- History items will be injected here -->
+        <div class="empty-history">No words looked up yet.</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>

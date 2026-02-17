@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "COGNIFY",
+  "version": "3.0",
+  "description": "AI가 어려운 단어를 '네온 툴팁'과 '개선된 목소리'로 읽어줍니다.",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/",
+    "https://api.openai.com/"
+  ],
+  "commands": {
+    "define-word": {
+      "suggested_key": {
+        "default": "Alt+Shift+E",
+        "mac": "MacCtrl+Shift+E"
+      },
+      "description": "Define selected word with Cognify"
+    }
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content_script.js"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
